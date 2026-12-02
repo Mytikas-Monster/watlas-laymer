@@ -16,6 +16,20 @@ module.exports = async function verifyGuide(page, root) {
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
     assert.equal(await step.inputValue(),'flight');
   }
+  const articleTitle = 'Ten mistakes that can stretch the 68-hour route';
+  const before = await stored(dashboard);
+  await page.getByRole('link',{name:articleTitle}).click();
+  assert.equal(page.url(),url+'/time-costs');
+  await page.reload();
+  await page.getByRole('heading',{name:articleTitle}).waitFor();
+  assert.equal(await page.locator('.time-cost-list > li').count(),10);
+  for (const width of [1280,320]) {
+    await page.setViewportSize({width,height:720});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+  }
+  await page.getByRole('link',{name:'Return to the 52–60 route'}).click();
+  assert.equal(await step.inputValue(),'flight');
+  assert.equal(await stored(dashboard),before);
   await page.locator('[data-location]').selectOption('Chillwind Camp');
   assert.equal(await step.inputValue(),'accept-5216');
   await page.locator('[data-done]').click();

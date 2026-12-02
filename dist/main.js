@@ -100,12 +100,14 @@ function action(name){
 }
 function render(scroll=false){
  if(location.hash==='#main')return;
- const p=page(),title=nav.find(n=>n[0]===p)[1];
+ const p=page(),timeCosts=location.hash==='#routes/laymer-52-60/time-costs';
+ const title=timeCosts?'52–60 time costs':nav.find(n=>n[0]===p)[1];
  document.title=title+' · Warrior Atlas';$('#crumb').textContent=title;
  $('#nav').innerHTML=nav.map(([slug,t,g])=>`<a href="#${slug}" ${p===slug?'aria-current="page"':''}>${icon(g,15)}${t}</a>`).join('');
  if(p==='checkpoint')Checkpoint.render($('#view'),read,save);
  else if(p==='daily-prompt')DailyPrompt.render($('#view'),today,refreshDate);
  else if(p==='overview')dashboard();
+ else if(timeCosts)RouteTimeCosts.render($('#view'));
  else if(location.hash==='#routes/laymer-52-60')LaymerGuide.render($('#view'),read,save);
  else if(p==='routes')Routes.render($('#view'));
  else if(p==='grinding')Grinding.render($('#view'));

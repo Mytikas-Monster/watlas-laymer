@@ -5,7 +5,11 @@
     const panel = document.createElement('article');
     panel.className = 'checkpoint laymer-guide';
     panel.textContent = 'Loading route…';
-    host.replaceChildren(panel);
+    const articleLink = document.createElement('a');
+    articleLink.className = 'link-button';
+    articleLink.href = '#routes/laymer-52-60/time-costs';
+    articleLink.textContent = 'Ten mistakes that can stretch the 68-hour route';
+    host.replaceChildren(articleLink, panel);
     try {
       loaded ||= fetch(url).then(response => {
         if (!response.ok) throw Error(response.status);

@@ -102,3 +102,16 @@
 .guide-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .75rem; margin-block: 1rem; }
 .guide-fields label { display: grid; align-content: end; gap: .3rem; min-width: 0; }
 .guide-fields select, .guide-fields input { min-width: 0; max-width: 100%; font: inherit; }
+
+.route-time-costs {max-width: 46rem}
+.route-time-costs p {margin-block: .7rem}
+.route-time-costs h2 {line-height: 1.25}
+.time-cost-list {padding-inline-start: 2rem}
+.time-cost-list li {border-top: 1px solid var(--line); padding-block: .4rem .8rem}
+.time-cost-list li::marker {font: bold 1.25rem var(--serif)}
+.time-cost-list h2 {font: bold 1.4rem/1.25 var(--serif); margin-block: .8rem}
+.time-cost-list small {display: block; margin-top: .35rem; font: 600 .9rem/1.4 var(--sans); color: var(--teal)}
+.route-time-costs table {border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums}
+.route-time-costs caption {text-align: left; font-weight: bold; margin-bottom: .5rem}
+.route-time-costs :is(th,td) {padding: .35rem .5rem; border-bottom: 1px solid var(--line); text-align: left}
+.route-time-costs tr > :last-child {text-align: right}
